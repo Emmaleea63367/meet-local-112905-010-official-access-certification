@@ -1,0 +1,263 @@
+{
+  "title": "联赛联合工作台的权限续审与替代经办",
+  "clock": {
+    "unit": "演练分钟",
+    "origin": "比赛日约定零时",
+    "interval": "左闭右开"
+  },
+  "entryTables": [
+    "grants",
+    "reviewStatements",
+    "workItems"
+  ],
+  "outlet": null,
+  "tables": {
+    "people": [
+      {
+        "id": "p-a",
+        "federationPerson": "P8",
+        "home": "南市",
+        "subject": "a8"
+      },
+      {
+        "id": "p-b",
+        "federationPerson": "P8",
+        "home": "联赛",
+        "subject": "z9"
+      },
+      {
+        "id": "p-c",
+        "federationPerson": "P9",
+        "home": "西市",
+        "subject": "a8"
+      },
+      {
+        "id": "p-d",
+        "federationPerson": "P10",
+        "home": "联赛",
+        "subject": "z7"
+      }
+    ],
+    "roles": [
+      {
+        "id": "role-s",
+        "org": "南市",
+        "displayName": "联合协调员",
+        "actions": [
+          "correct",
+          "schedule"
+        ]
+      },
+      {
+        "id": "role-w",
+        "org": "西市",
+        "displayName": "联合协调员",
+        "actions": [
+          "settle"
+        ]
+      },
+      {
+        "id": "role-l",
+        "org": "联赛",
+        "displayName": "跨区联络",
+        "actions": [
+          "correct",
+          "settle"
+        ]
+      },
+      {
+        "id": "role-n",
+        "org": "南市",
+        "displayName": "经办代岗",
+        "actions": [
+          "correct"
+        ]
+      }
+    ],
+    "grants": [
+      {
+        "id": "g0",
+        "person": "P8",
+        "roleId": "role-s",
+        "scope": [
+          "A",
+          "B"
+        ],
+        "start": 0,
+        "end": 140,
+        "revision": 1
+      },
+      {
+        "id": "g1",
+        "person": "P8",
+        "roleId": "role-l",
+        "scope": [
+          "A"
+        ],
+        "start": 20,
+        "end": 125,
+        "revision": 1
+      },
+      {
+        "id": "g2",
+        "person": "P8",
+        "roleId": "role-w",
+        "scope": [
+          "C"
+        ],
+        "start": 0,
+        "end": 110,
+        "revision": 1
+      },
+      {
+        "id": "g3",
+        "person": "P9",
+        "roleId": "role-n",
+        "scope": [
+          "B"
+        ],
+        "start": 25,
+        "end": 110,
+        "revision": 1
+      },
+      {
+        "id": "g4",
+        "person": "P8",
+        "roleId": "role-n",
+        "scope": [
+          "A"
+        ],
+        "start": 52,
+        "end": 170,
+        "revision": 1
+      }
+    ],
+    "reviewers": [
+      {
+        "id": "rv-a",
+        "person": "P8",
+        "org": "南市",
+        "responsibility": "local",
+        "scope": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "rv-b",
+        "person": "P9",
+        "org": "南市",
+        "responsibility": "local",
+        "scope": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "rv-c",
+        "person": "P10",
+        "org": "联赛",
+        "responsibility": "leagueOwner",
+        "scope": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "campaigns": [
+      {
+        "id": "round-1",
+        "start": 40,
+        "deadline": 75,
+        "newEnd": 160,
+        "reviewGrants": [
+          "g0",
+          "g1",
+          "g2"
+        ]
+      }
+    ],
+    "reviewStatements": [
+      {
+        "id": "rs-a",
+        "campaign": "round-1",
+        "reviewer": "rv-b",
+        "person": "P8",
+        "grant": "g0",
+        "revision": 1,
+        "decision": "confirm",
+        "scope": [
+          "A",
+          "B"
+        ],
+        "at": 45
+      },
+      {
+        "id": "rs-b",
+        "campaign": "round-1",
+        "reviewer": "rv-c",
+        "person": "P8",
+        "grant": "g0",
+        "revision": 1,
+        "decision": "confirm",
+        "scope": [
+          "A"
+        ],
+        "at": 57
+      }
+    ],
+    "ledgerCorrections": [
+      {
+        "id": "a-fix",
+        "grant": "g0",
+        "affectedScope": [
+          "B"
+        ],
+        "effective": 41,
+        "received": 66,
+        "revision": 2
+      }
+    ],
+    "workItems": [
+      {
+        "id": "dispute-1",
+        "action": "correct",
+        "scope": "B",
+        "ownerGrant": "g0",
+        "stage": "draft"
+      },
+      {
+        "id": "dispute-2",
+        "action": "correct",
+        "scope": "B",
+        "ownerGrant": "g0",
+        "stage": "pending"
+      },
+      {
+        "id": "money-1",
+        "action": "settle",
+        "scope": "C",
+        "ownerGrant": "g2",
+        "stage": "applied",
+        "actualActor": "P8"
+      },
+      {
+        "id": "dispute-3",
+        "action": "correct",
+        "scope": "A",
+        "ownerGrant": "g0",
+        "stage": "draft"
+      }
+    ],
+    "replacementOrders": [
+      {
+        "id": "order-1",
+        "workItem": "dispute-1",
+        "newGrant": "g3",
+        "assignedBy": "P10",
+        "received": 78
+      }
+    ]
+  }
+}
