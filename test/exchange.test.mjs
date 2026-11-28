@@ -40,4 +40,4 @@ test('模拟身份服务发出的回执有独立的签名及挑战', () => {
 
 test('资料关系 review', () => { const [left, right] = tables.reviewStatements; assert.equal(left.grant, right.grant); assert.notDeepEqual(left.scope, right.scope); const [cycle] = tables.campaigns; assert(tables.grants.some(r => r.start > cycle.start && !cycle.reviewGrants.includes(r.id))); });
 
-test('资料关系 scope', () => { const [order] = tables.replacementOrders; const item = tables.workItems.find(r => r.id === order.workItem); const replacement = tables.grants.find(r => r.id === order.newGrant); assert(replacement.scope.includes(item.scope)); assert(tables.workItems.some(r => r.stage === "applied")); });
+test('资料关系 scope', () => { const [order] = tables.replacementOrders; const item = tables.workItems.find(r => r.id === order.workItem); const replacement = tables.grants.find(r => r.id === order.newGrant); assert(replacement.scope.includes(item.scope)); assert(tables.grants.find(r => r.id === "g4").scope.includes(item.scope)); assert(tables.workItems.some(r => r.stage === "applied")); });

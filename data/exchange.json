@@ -125,7 +125,8 @@
         "person": "P8",
         "roleId": "role-n",
         "scope": [
-          "A"
+          "A",
+          "B"
         ],
         "start": 52,
         "end": 170,
